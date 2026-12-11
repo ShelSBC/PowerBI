@@ -1,6 +1,23 @@
 table VFAC_COB_RANKING
 	lineageTag: d721c1c1-9597-4fb6-a3ad-122594642bd2
 
+	measure 'Promedio Recup Plaza' =
+			
+			VAR PorMes =
+			    SUMMARIZE(
+			        'VFAC_COB_RANKING',
+			        'VFAC_COB_RANKING'[PLAZA],
+			        'VFAC_COB_RANKING'[ANIOMES],
+			        "ValorMes", AVERAGE('VFAC_COB_RANKING'[PORC_RECUP])
+			    )
+			RETURN
+			    AVERAGEX(
+			        PorMes,
+			        [ValorMes]
+			    )
+		formatString: 0.00
+		lineageTag: e6f688ea-56f1-45e7-902e-ab5e48ab98ba
+
 	column FECHA_MES
 		dataType: dateTime
 		formatString: Long Date

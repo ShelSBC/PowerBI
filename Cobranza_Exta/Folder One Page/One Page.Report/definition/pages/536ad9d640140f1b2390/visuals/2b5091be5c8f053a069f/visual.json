@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "2b5091be5c8f053a069f",
+  "position": {
+    "x": 885.55555555555554,
+    "y": 284.44444444444446,
+    "z": 10000,
+    "height": 150,
+    "width": 373.33333333333331,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_ONE_PAGE_ICV"
+                    }
+                  },
+                  "Property": "Rank Ultimos 10"
+                }
+              },
+              "queryRef": "FAC_COB_ONE_PAGE_ICV.Rank Ultimos 10",
+              "nativeQueryRef": "Rank Ultimos 10"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VFAC_COB_RANKING"
+                    }
+                  },
+                  "Property": "PLAZA"
+                }
+              },
+              "queryRef": "VFAC_COB_RANKING.PLAZA",
+              "nativeQueryRef": "PLAZA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VFAC_COB_RANKING"
+                    }
+                  },
+                  "Property": "Promedio Recup Plaza"
+                }
+              },
+              "queryRef": "VFAC_COB_RANKING.Promedio Recup Plaza",
+              "nativeQueryRef": "% Recup",
+              "displayName": "% Recup"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FAC_COB_ONE_PAGE_ICV"
+                  }
+                },
+                "Property": "Rank Ultimos 10"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bce40d088051236fcd56",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VFAC_COB_RANKING"
+              }
+            },
+            "Property": "PLAZA"
+          }
+        },
+        "type": "TopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "v",
+                        "Entity": "VFAC_COB_RANKING",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "v"
+                            }
+                          },
+                          "Property": "PLAZA"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "v"
+                              }
+                            },
+                            "Property": "Promedio Recup Plaza"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 10
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "v",
+              "Entity": "VFAC_COB_RANKING",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "PLAZA"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "9e934d232f2a77a0f804",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VFAC_COB_RANKING"
+              }
+            },
+            "Property": "Promedio Recup Plaza"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "06d8c4906f76386b1419",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FAC_COB_ONE_PAGE_ICV"
+              }
+            },
+            "Property": "Rank Ultimos 10"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

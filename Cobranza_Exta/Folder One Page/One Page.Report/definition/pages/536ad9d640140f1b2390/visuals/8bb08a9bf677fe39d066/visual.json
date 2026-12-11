@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "a127287752c801e58bc0",
+  "name": "8bb08a9bf677fe39d066",
   "position": {
-    "x": 0,
-    "y": 261.25,
-    "z": 10001,
-    "height": 348.75,
-    "width": 462.5,
-    "tabOrder": 10001
+    "x": 50,
+    "y": 283.33333333333331,
+    "z": 9000,
+    "height": 302.22222222222223,
+    "width": 355.55555555555554,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "tableEx",
@@ -23,11 +23,11 @@
                       "Entity": "FAC_COB_ONE_PAGE_ICV"
                     }
                   },
-                  "Property": "Ranking"
+                  "Property": "Rank Top 10"
                 }
               },
-              "queryRef": "FAC_COB_ONE_PAGE_ICV.Ranking",
-              "nativeQueryRef": "Ranking"
+              "queryRef": "FAC_COB_ONE_PAGE_ICV.Rank Top 10",
+              "nativeQueryRef": "Rank Top 10"
             },
             {
               "field": {
@@ -48,14 +48,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MEDIDAS"
+                      "Entity": "VFAC_COB_RANKING"
                     }
                   },
-                  "Property": "% Recuperacion Real"
+                  "Property": "Promedio Recup Plaza"
                 }
               },
-              "queryRef": "MEDIDAS.% Recuperacion Real",
-              "nativeQueryRef": "% Recuperacion Real"
+              "queryRef": "VFAC_COB_RANKING.Promedio Recup por Plaza",
+              "nativeQueryRef": "% Recup",
+              "displayName": "% Recup"
             }
           ]
         }
@@ -67,37 +68,110 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FAC_COB_ONE_PAGE_ICV"
+                    "Entity": "VFAC_COB_RANKING"
                   }
                 },
-                "Property": "Ranking"
+                "Property": "Promedio Recup Plaza"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Auto'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FAC_COB_ONE_PAGE_ICV.Rank Top 10"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "FAC_COB_ONE_PAGE_ICV.Rank Top 10"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "4305e15f17e3c368ed3e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FAC_COB_ONE_PAGE_ICV"
-              }
-            },
-            "Property": "Ranking"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "eb3eb4b78aaac48a7010",
+        "name": "3fae80c77b8d687d324c",
+        "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
@@ -123,11 +197,6 @@
                         "Name": "v",
                         "Entity": "VFAC_COB_RANKING",
                         "Type": 0
-                      },
-                      {
-                        "Name": "m",
-                        "Entity": "MEDIDAS",
-                        "Type": 0
                       }
                     ],
                     "Select": [
@@ -150,10 +219,10 @@
                           "Measure": {
                             "Expression": {
                               "SourceRef": {
-                                "Source": "m"
+                                "Source": "v"
                               }
                             },
-                            "Property": "% Recuperacion Real"
+                            "Property": "Promedio Recup Plaza"
                           }
                         }
                       }
@@ -198,19 +267,34 @@
         }
       },
       {
-        "name": "96806731310c17655697",
+        "name": "1406a5848e8cff7272e6",
         "field": {
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "MEDIDAS"
+                "Entity": "VFAC_COB_RANKING"
               }
             },
-            "Property": "% Recuperacion Real"
+            "Property": "Promedio Recup Plaza"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c1652066989304d150ef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FAC_COB_ONE_PAGE_ICV"
+              }
+            },
+            "Property": "Rank Top 10"
           }
         },
         "type": "Advanced"
       }
-    ]
+    ],
+    "filterSortOrder": "Custom"
   }
 }

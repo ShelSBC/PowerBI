@@ -1,16 +1,35 @@
 table FAC_COB_ONE_PAGE_ICV
 	lineageTag: dba28321-7f51-4db2-a851-d20be8eb670b
 
-	measure Ranking =
+	measure 'Rank Top 10' =
 			
-			RANKX(
-			    ALLSELECTED('VFAC_COB_RANKING'[PLAZA]),
-			    [% Recuperacion Real],
-			    ,
-			    DESC
+			IF(
+			    NOT ISBLANK([Promedio Recup Plaza]),
+			    RANKX(
+			        ALLSELECTED('VFAC_COB_RANKING'[PLAZA]),
+			        [Promedio Recup Plaza],
+			        ,
+			        DESC,
+			        DENSE
+			    )
 			)
 		formatString: 0
-		lineageTag: 5d5dfc85-3b22-48f9-bcf5-be745a75507c
+		lineageTag: 73859ec4-08c8-4c23-9dd4-e7180ee178af
+
+	measure 'Rank Ultimos 10' =
+			
+			IF(
+			    NOT ISBLANK([Promedio Recup Plaza]),
+			    RANKX(
+			        ALLSELECTED('VFAC_COB_RANKING'[PLAZA]),
+			        [Promedio Recup Plaza],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 77091076-6297-4f8d-98d7-b52d284af162
 
 	column ANIOMES
 		dataType: int64

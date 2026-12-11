@@ -1,0 +1,115 @@
+table FAC_COB_EMPLEADOS
+	lineageTag: a299b74f-486e-4120-b5d1-8c6b0bc3b203
+
+	column U6LOGO
+		dataType: string
+		lineageTag: 6ed097da-1f78-412f-946e-b93fe07f8171
+		summarizeBy: none
+		sourceColumn: U6LOGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column U6ORG
+		dataType: double
+		lineageTag: ee51de7c-cb86-49c2-98af-19441b3ff97a
+		summarizeBy: sum
+		sourceColumn: U6ORG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DMACCT
+		dataType: string
+		lineageTag: 6fd950aa-b77c-41b1-8dd6-8d277b691647
+		summarizeBy: none
+		sourceColumn: DMACCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMNAME
+		dataType: string
+		lineageTag: 6966de62-e9ef-472d-8915-c2e9ac60533d
+		summarizeBy: none
+		sourceColumn: DMNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column U6CYCDUE
+		dataType: string
+		lineageTag: 522c9c1a-284a-4534-ac22-dcc7df6f7157
+		summarizeBy: none
+		sourceColumn: U6CYCDUE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMCURBAL
+		dataType: double
+		lineageTag: f12d094a-1d59-4db5-b108-f0ef514c7319
+		summarizeBy: sum
+		sourceColumn: DMCURBAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DMBRANCH
+		dataType: int64
+		formatString: 0
+		lineageTag: c38dcba1-3391-476b-a80c-73f4ca48fc53
+		summarizeBy: sum
+		sourceColumn: DMBRANCH
+
+		annotation SummarizationSetBy = Automatic
+
+	column U6BLOCKCODE1
+		dataType: string
+		lineageTag: f2b97640-8ae3-46d6-9122-a08d516e7cc8
+		summarizeBy: none
+		sourceColumn: U6BLOCKCODE1
+
+		annotation SummarizationSetBy = Automatic
+
+	column U6BLOCKCODE2
+		dataType: string
+		lineageTag: 1d753e70-b909-4cd2-a406-5ffeaea32ae9
+		summarizeBy: none
+		sourceColumn: U6BLOCKCODE2
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANIOMES
+		dataType: string
+		lineageTag: 8e8bef74-7c33-4e33-a6e9-105fcf0046f9
+		summarizeBy: none
+		sourceColumn: ANIOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZONA
+		dataType: int64
+		formatString: 0
+		lineageTag: 75c10a3b-3a93-4122-8a4e-69698e42e62f
+		summarizeBy: sum
+		sourceColumn: ZONA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FAC_COB_EMPLEADOS = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([UseStorageApi=false, BillingProject="crp-dev-dominio-negfin"]),
+				    #"crp-dev-dominio-negfin" = Source{[Name="crp-dev-dominio-negfin"]}[Data],
+				    mus_dev_cobr_prd_tbls_Schema = #"crp-dev-dominio-negfin"{[Name="mus_dev_cobr_prd_tbls",Kind="Schema"]}[Data],
+				    FAC_COB_EMPLEADOS_Table = mus_dev_cobr_prd_tbls_Schema{[Name="FAC_COB_EMPLEADOS",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(FAC_COB_EMPLEADOS_Table,{{"DMACCT", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

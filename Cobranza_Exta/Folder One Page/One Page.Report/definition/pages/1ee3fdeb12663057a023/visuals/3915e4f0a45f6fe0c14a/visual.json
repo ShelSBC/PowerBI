@@ -1,0 +1,232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "3915e4f0a45f6fe0c14a",
+  "position": {
+    "x": 44.444444444444457,
+    "y": 201.11111111111111,
+    "z": 8001,
+    "height": 490,
+    "width": 1191.1111111111111,
+    "tabOrder": 8001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_EMPLEADOS"
+                    }
+                  },
+                  "Property": "DMACCT"
+                }
+              },
+              "queryRef": "Sum(FAC_COB_EMPLEADOS.DMACCT)",
+              "nativeQueryRef": "Número de Cuenta ",
+              "displayName": "Número de Cuenta "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_EMPLEADOS"
+                    }
+                  },
+                  "Property": "DMNAME"
+                }
+              },
+              "queryRef": "FAC_COB_EMPLEADOS.DMNAME",
+              "nativeQueryRef": "Nombre del Cliente ",
+              "displayName": "Nombre del Cliente "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_EMPLEADOS"
+                    }
+                  },
+                  "Property": "U6CYCDUE"
+                }
+              },
+              "queryRef": "Sum(FAC_COB_EMPLEADOS.U6CYCDUE)",
+              "nativeQueryRef": "Mora",
+              "displayName": "Mora"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_EMPLEADOS"
+                    }
+                  },
+                  "Property": "DMCURBAL"
+                }
+              },
+              "queryRef": "Sum(FAC_COB_EMPLEADOS.DMCURBAL)",
+              "nativeQueryRef": "Saldo Total",
+              "displayName": "Saldo Total",
+              "format": "#,0.00"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FAC_COB_EMPLEADOS"
+                    }
+                  },
+                  "Property": "DMBRANCH"
+                }
+              },
+              "queryRef": "Sum(FAC_COB_EMPLEADOS.DMBRANCH)",
+              "nativeQueryRef": "Almacen ",
+              "displayName": "Almacen "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FAC_COB_EMPLEADOS"
+                  }
+                },
+                "Property": "DMNAME"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'EMPLEADOS '"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Normal'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Arial Black'''"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
